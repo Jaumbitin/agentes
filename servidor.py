@@ -149,8 +149,15 @@ def rodar_claude(ag, texto, sistema, retomar=True):
         cmd += ["--permission-mode", "acceptEdits"]
     else:
         cmd += ["--disallowedTools", "Bash,Edit,Write,NotebookEdit"]
+    # busca na web liberada para todos os agentes (só leitura: pesquisar e abrir páginas)
+    cmd += ["--allowedTools", "WebSearch,WebFetch"]
+    entrada = texto
     if retomar and ag.get("sessao_claude"):
         cmd += ["--resume", ag["sessao_claude"]]
+        # Numa sessão retomada, o Claude Code mantém o prompt de sistema da PRIMEIRA conversa e ignora o novo.
+        # Então as instruções atuais (memórias lembradas agora, equipe, papel) vão junto da mensagem.
+        entrada = ("[Instruções atualizadas do app para esta mensagem. Valem mais que as do início da conversa.]\n"
+                   f"{sistema}\n[Fim das instruções do app]\n\n{texto}")
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             cwd=pasta_do_agente(ag["id"]), env=ambiente_limpo(),
                             encoding="utf-8", errors="replace",
@@ -158,7 +165,7 @@ def rodar_claude(ag, texto, sistema, retomar=True):
     with trava:
         rodando[ag["id"]] = proc
     try:
-        proc.stdin.write(texto)
+        proc.stdin.write(entrada)
         proc.stdin.close()
         final, sessao, custo, erro, recebeu = "", None, 0, None, False
         for linha in proc.stdout:
