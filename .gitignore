@@ -1,0 +1,20 @@
+# dados pessoais: conversas, memórias e sessões dos agentes (banco SQLite local)
+dados/
+*.db
+*.db-shm
+*.db-wal
+
+# ferramenta à parte que lê as memórias pessoais do Claude Code (tem dados do dono)
+cerebro.py
+cerebro.html
+cerebro_modelo.html
+
+# configurações locais
+.claude/
+.env
+*.local.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/

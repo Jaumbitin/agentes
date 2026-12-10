@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0B1A">
+<meta name="description" content="Seus agentes de IA, cada um com o próprio cérebro.">
+<title>Agentes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.dataset.tema = localStorage.getItem("tema") || "escuro";</script>
+</head>
+<body>
+<!-- ícones (traço no estilo Lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-cerebro" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M12 18V5"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-parar" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-joia" viewBox="0 0 24 24"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 17.5 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></symbol>
+    <symbol id="i-ruim" viewBox="0 0 24 24"><path d="M17 14V3M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-4 8a3 3 0 0 1-4-3.9Z"/></symbol>
+    <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M12 3 13.9 8.1 19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-desfazer" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-salvar" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  </defs>
+</svg>
+
+<div id="app" class="mostra-lista">
+  <!-- lista de conversas -->
+  <aside id="lateral" aria-label="Conversas">
+    <div class="topo">
+      <h1><span class="marca" aria-hidden="true"><svg><use href="#i-brilho"/></svg></span>Agentes</h1>
+      <button class="icone" id="btBusca" aria-label="Buscar em tudo" title="Buscar em tudo (Ctrl+K)"><svg><use href="#i-busca"/></svg></button>
+      <button class="icone" id="btNovo" aria-label="Novo agente" title="Novo agente"><svg><use href="#i-mais"/></svg></button>
+    </div>
+    <div id="avisoFake" class="aviso" hidden>Modo teste: respostas falsas</div>
+    <div id="listaCaixa">
+      <div id="realce" aria-hidden="true"></div>
+      <ul id="listaAgentes" role="list"></ul>
+    </div>
+    <div class="rodape-lateral">
+      <button class="pilula" id="btInstalar" hidden><svg><use href="#i-baixar"/></svg>Instalar app</button>
+      <span style="flex:1"></span>
+      <button class="icone" id="btTema" aria-label="Trocar tema claro/escuro" title="Tema"><svg><use href="#i-sol"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- conversa -->
+  <main id="conversa" aria-live="off">
+    <div id="semConversa" class="vazio-grande">
+      <div class="trio" id="trio" aria-hidden="true"></div>
+      <h2>Seus agentes, cada um com o próprio cérebro</h2>
+      <p>Escolha uma conversa à esquerda ou crie um agente novo.</p>
+      <button class="primario" id="btNovoVazio"><svg><use href="#i-mais"/></svg>Novo agente</button>
+    </div>
+    <header id="cabecalho" hidden>
+      <button class="icone so-celular" id="btVoltar" aria-label="Voltar para a lista"><svg><use href="#i-voltar"/></svg></button>
+      <div class="avatar" id="cabAvatar"></div>
+      <div class="cab-info"><b id="cabNome"></b><small id="cabStatus" role="status"></small></div>
+      <button class="icone" id="btCerebro" aria-label="Abrir cérebro" title="Cérebro"><svg><use href="#i-cerebro"/></svg></button>
+      <button class="icone" id="btEditar" aria-label="Ajustes do agente" title="Ajustes do agente"><svg><use href="#i-ajustes"/></svg></button>
+    </header>
+    <div id="mensagens"></div>
+    <form id="caixa" hidden>
+      <label for="entrada" class="so-leitor">Mensagem</label>
+      <textarea id="entrada" rows="1" placeholder="Mensagem"></textarea>
+      <button type="submit" id="btEnviar" aria-label="Enviar">
+        <svg class="ic-enviar"><use href="#i-enviar"/></svg><svg class="ic-parar"><use href="#i-parar"/></svg>
+      </button>
+    </form>
+  </main>
+
+  <!-- cérebro -->
+  <section id="cerebro" hidden aria-label="Cérebro">
+    <div class="topo">
+      <h2><svg><use href="#i-cerebro"/></svg>Cérebro</h2>
+      <div class="abas" role="tablist">
+        <span class="abas-realce" aria-hidden="true"></span>
+        <button role="tab" data-aba="lista" class="ativa" aria-selected="true">Memórias</button>
+        <button role="tab" data-aba="grafo" aria-selected="false">Grafo</button>
+      </div>
+      <button class="icone" id="btFecharCerebro" aria-label="Fechar cérebro"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="filtros">
+      <select id="cerebroAgente" aria-label="Agente"></select>
+      <input type="search" id="cerebroBusca" placeholder="Buscar no cérebro…" aria-label="Buscar no cérebro">
+      <label><input type="checkbox" id="cerebroAntigas"> substituídas</label>
+      <button id="btNovaMemoria" class="pequeno"><svg><use href="#i-mais"/></svg>memória</button>
+    </div>
+    <div id="cerebroResumo" class="resumo"></div>
+    <div id="abaLista" class="aba"></div>
+    <div id="abaGrafo" class="aba" hidden><canvas id="tela"></canvas><div id="grafoInfo"></div></div>
+  </section>
+</div>
+
+<!-- modais -->
+<dialog id="dlgAgente">
+  <form method="dialog" id="formAgente">
+    <h3 id="dlgAgenteTitulo">Novo agente</h3>
+    <div class="previa-bicho"><div class="avatar" id="previaBicho"></div><div><b id="previaNome">Agente</b><br><small>Escolha o personagem e a cor</small></div></div>
+    <div class="formas" id="formas" role="radiogroup" aria-label="Personagem"></div>
+    <input type="hidden" name="forma">
+    <div class="linha">
+      <label>Selo<input name="emoji" maxlength="4" style="width:72px;text-align:center;font-size:20px" title="Emoji que aparece no cantinho do bichinho"></label>
+      <label style="flex:1">Nome<input name="nome" required autocomplete="off"></label>
+      <label>Cor<input name="cor" type="color"></label>
+    </div>
+    <label>Personalidade e função<textarea name="personalidade" rows="5" placeholder="Ex.: Designer de miniaturas do YouTube. Sugere cores, composição e texto curto…"></textarea></label>
+    <div class="linha">
+      <label style="flex:1">Modelo
+        <select name="modelo"><option value="">Padrão do Claude Code</option><option value="sonnet">Sonnet</option><option value="opus">Opus</option><option value="haiku">Haiku (rápido)</option></select></label>
+      <label class="check"><input type="checkbox" name="ferramentas"> Pode criar e editar arquivos na pasta dele</label>
+    </div>
+    <label class="check" style="margin-top:0"><input type="checkbox" name="coordenador"> Coordenador: divide os pedidos e delega aos outros agentes</label>
+    <div class="botoes">
+      <button type="button" id="btApagarAgente" class="perigo" hidden>Apagar agente</button>
+      <button type="button" id="btLimparConversa" class="secundario" hidden>Nova conversa</button>
+      <span style="flex:1"></span>
+      <button value="cancelar" formnovalidate class="secundario">Cancelar</button>
+      <button value="ok" class="primario">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlgBusca">
+  <div class="busca-topo">
+    <svg class="lupa"><use href="#i-busca"/></svg>
+    <input type="search" id="buscaGlobal" placeholder="Buscar em todas as conversas e memórias…" aria-label="Buscar em tudo">
+    <button class="icone" id="btFecharBusca" aria-label="Fechar busca"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="buscaResultados"></div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="bichinhos.js"></script>
+<script src="grafo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
